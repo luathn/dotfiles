@@ -1,4 +1,4 @@
-vim.opt.completeopt = { 'popup', 'menuone' }
+vim.opt.completeopt = 'popup,menuone,noinsert'
 vim.o.pumheight = 5
 vim.o.pumborder = 'none'
 vim.o.complete = 'o,F,.,w'
@@ -31,6 +31,16 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
   end,
 })
+
+vim.keymap.set('i', '<Tab>', function()
+  if vim.fn.pumvisible() == 1 then return '<C-n>' end
+  local before = vim.api.nvim_get_current_line():sub(1, vim.fn.col('.') - 1)
+  return before:match('^%s*$') and '<Tab>' or '<C-n>'
+end, { expr = true, desc = 'Next completion item, or trigger completion' })
+
+vim.keymap.set('i', '<S-Tab>', function()
+  return vim.fn.pumvisible() == 1 and '<C-p>' or '<S-Tab>' 
+end, { expr = true, desc = 'Previous completion item' })
 
 vim.keymap.set('i', '<CR>', function()
   local selected = vim.fn.pumvisible() == 1 and vim.fn.complete_info({ 'selected' }).selected ~= -1
