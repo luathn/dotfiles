@@ -14,6 +14,7 @@
 (tool-bar-mode -1)          ; Disable the toolbar
 (menu-bar-mode -1)          ; Disable the menu bar
 (savehist-mode t)
+(recentf-mode t)
 
 (show-paren-mode 1)
 (global-display-line-numbers-mode 1)
@@ -120,22 +121,6 @@
     (evil-define-key 'normal magit-mode-map (kbd "p") nil))
 )
 
-(use-package evil-escape
-  :ensure t
-  :config
-  (setq-default evil-escape-key-sequence "jk")
-  (setq-default evil-escape-delay 0.2)
-  (setq evil-escape-excluded-major-modes '(ibuffer-mode))
-  ;; The magit mode list only exists once evil-collection-magit is loaded
-  (with-eval-after-load 'evil-collection-magit
-    (setq evil-escape-excluded-major-modes
-          (append evil-collection-magit-emacs-to-evil-collection-magit-state-modes
-                  evil-escape-excluded-major-modes)))
-  (setq evil-escape-excluded-states '(visual))
-  :init
-  (evil-escape-mode)
-)
-
 (use-package evil-surround
   :ensure t
   :config
@@ -148,18 +133,20 @@
   (eglot-ignored-server-capabilities '(:documentHighlightProvider))
   (eglot-sync-connect 0)
   :hook ((go-ts-mode . eglot-ensure))
-  :config
-  (define-key evil-normal-state-map (kbd "K") 
-    (lambda () 
-      (interactive)
-      (call-interactively 'eldoc-print-current-symbol-info)))
 )
 
 (with-eval-after-load 'eglot
-  ; (fset #'jsonrpc--log-event #'ignore)
-  ; (remove-hook 'eldoc-display-functions 'eldoc-display-in-echo-area) ; Hide eldoc in minibuffer
-  ;; (setq eglot-events-buffer-size 0)
+  (fset #'jsonrpc--log-event #'ignore)
+  (remove-hook 'eldoc-display-functions 'eldoc-display-in-echo-area) ; Hide eldoc in minibuffer
+  (setq eglot-events-buffer-size 0)
   ;; (add-to-list 'eglot-stay-out-of 'eldoc-documentation-strategy)
+)
+
+(use-package flymake
+  :config
+  (evil-define-key 'normal flymake-mode-map
+    (kbd "]d") 'flymake-goto-next-error
+    (kbd "[d") 'flymake-goto-prev-error)
 )
 
 ;; Treesitter
@@ -352,10 +339,13 @@ Split to the right when there is only one window."
 
 (use-package corfu
   :custom
-  (corfu-auto t)                 ;; Enable auto completion
-  (corfu-auto-delay 0.3)
-  (corfu-auto-prefix 2)
-  (corfu-cycle t)                ;; Enable cycling for `corfu-next/previous'
+  ;; TAB indents first; if the line is already indented, it opens completion
+  (tab-always-indent 'complete)
+  (corfu-cycle t)
+  :bind
+  (:map corfu-map
+        ([tab] . corfu-next)
+        ([backtab] . corfu-previous))
   :init
   (global-corfu-mode)
 )
@@ -403,4 +393,20 @@ Split to the right when there is only one window."
 ;;   :ensure t
 ;;   :init
 ;;   (global-anzu-mode)
+;; )
+
+;; (use-package evil-escape
+;;   :ensure t
+;;   :config
+;;   (setq-default evil-escape-key-sequence "jk")
+;;   (setq-default evil-escape-delay 0.2)
+;;   (setq evil-escape-excluded-major-modes '(ibuffer-mode))
+;;   ;; The magit mode list only exists once evil-collection-magit is loaded
+;;   (with-eval-after-load 'evil-collection-magit
+;;     (setq evil-escape-excluded-major-modes
+;;           (append evil-collection-magit-emacs-to-evil-collection-magit-state-modes
+;;                   evil-escape-excluded-major-modes)))
+;;   (setq evil-escape-excluded-states '(visual))
+;;   :init
+;;   (evil-escape-mode)
 ;; )
