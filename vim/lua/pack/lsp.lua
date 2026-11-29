@@ -36,7 +36,6 @@ vim.diagnostic.config {
   underline = { severity = vim.diagnostic.severity.ERROR },
 }
 
--- blink.cmp adds its capabilities to all servers via vim.lsp.config('*')
 vim.lsp.config("gopls", {
   settings = {
     gopls = {

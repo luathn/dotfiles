@@ -32,10 +32,6 @@ vim.o.ignorecase = true
 vim.o.smartcase = true
 vim.opt.inccommand = 'split' -- Preview substitutions live, as you type!
 
--- Completion
-vim.o.completeopt = "menu,menuone,noselect" -- Set completeopt to have a better completion experience
-vim.api.nvim_command("set shortmess+=c")
-
 -- Folding
 -- vim.o.foldmethod = "indent"
 vim.o.foldmethod = "expr"
@@ -74,6 +70,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 require("keymaps")
+require("completion")
 require("llm")
 
 -- Plugins
@@ -87,7 +84,6 @@ vim.cmd.colorscheme("catppuccin-frappe")
 require("pack.treesitter")
 require("pack.mini_surround")
 require("pack.undotree")
-require("pack.blink_cmp")
 require("pack.lsp")
 
 -- Git
