@@ -14,18 +14,11 @@ vim.keymap.set("n", "<leader>ol", "<cmd>lopen<cr>", { desc = "[O]pen [l]ocation 
 vim.keymap.set("n", "<leader><cr>", "<cmd>terminal<cr><cmd>startinsert<cr>", { desc = "Open new terminal" })
 
 -- Window resize
-vim.keymap.set("n", "<C-.>", "<Nop>")
-vim.keymap.set("n", "<C-w>.", "<C-w>10>")
-vim.keymap.set("n", "<C-w><C-.>", "<C-w>10>")
-vim.keymap.set("n", "<C-w>,", "<C-w>10<")
-vim.keymap.set("n", "<C-w><C-,>", "<C-w>10<")
+vim.keymap.set("n", "<C-w>>", "<C-w>10>")
+vim.keymap.set("n", "<C-w><", "<C-w>10<")
 vim.keymap.set("n", "<C-w>-", "<C-w>5-")
 vim.keymap.set("n", "<C-w>+", "<C-w>5+")
 vim.keymap.set("n", "<C-w>m", "<C-w>5+<C-w>15>")
-
--- Treesitter selection
-vim.keymap.set("x", "<cr>", "<cmd>lua require('vim.treesitter._select').select_parent(vim.v.count1)<cr>")
-vim.keymap.set("x", "<bs>", "<cmd>lua require('vim.treesitter._select').select_child(vim.v.count1)<cr>")
 
 -- Escape
 vim.keymap.set("i", "jk", "<Esc>")
@@ -34,7 +27,5 @@ vim.keymap.set("t", "jk", "<C-\\><C-n>")
 -- Command line (Emacs style)
 vim.keymap.set("c", "<C-b>", "<Left>")
 vim.keymap.set("c", "<C-f>", "<Right>")
-vim.keymap.set("c", "<M-b>", "<S-Left>")
-vim.keymap.set("c", "<M-f>", "<S-Right>")
 vim.keymap.set("c", "<C-a>", "<Home>")
 vim.keymap.set("c", "<C-e>", "<End>")

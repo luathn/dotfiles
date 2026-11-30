@@ -59,5 +59,11 @@ require('treesj').setup({
   max_join_length = 2000,
 })
 
+
+-- Treesitter selection
+vim.keymap.set("x", "<cr>", "<cmd>lua require('vim.treesitter._select').select_parent(vim.v.count1)<cr>")
+vim.keymap.set("x", "<bs>", "<cmd>lua require('vim.treesitter._select').select_child(vim.v.count1)<cr>")
+
+-- Treesj
 vim.keymap.set("n", "gS", function() require("treesj").toggle() end, { desc = "Toggle [S]plit/Join" })
 vim.keymap.set("n", "gs", function() require("treesj").toggle() end, { desc = "Toggle [s]plit/join" })
