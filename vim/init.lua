@@ -2,55 +2,47 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 -- General
-vim.opt.undofile = true -- Save undo history
-vim.opt.updatetime = 100
-vim.api.nvim_command("set whichwrap+=<,>,h,l")
-vim.schedule(function() vim.opt.clipboard = 'unnamedplus' end) -- Use the OS clipboard by default
+vim.opt.undofile = true
+vim.schedule(function() vim.opt.clipboard = 'unnamedplus' end)
 vim.o.splitbelow = true
 vim.o.splitright = true
 
 -- UI
 vim.o.number = true
 vim.o.relativenumber = true
-vim.opt.signcolumn = 'yes' -- Keep signcolumn on by default
-vim.opt.cursorline = true  -- Show which line your cursor is on
-vim.opt.scrolloff = 10     -- Minimal number of screen lines to keep above and below the cursor.
-vim.opt.breakindent = true -- Enable break indent
-vim.o.fillchars = "eob: "  -- Hide eob char ~
--- Sets how neovim will display certain whitespace characters in the editor.
+vim.opt.scrolloff = 5
+vim.opt.breakindent = true
+vim.o.fillchars = "eob: "
 vim.opt.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 -- Indent
-vim.o.expandtab = true   -- Use spaces instead of tabs
-vim.o.shiftwidth = 2     -- Number of auto-indent spaces
-vim.o.softtabstop = 2    -- Number of spaces per Tab
-vim.o.smartindent = true -- Enable smart-indent
+vim.o.expandtab = true
+vim.o.shiftwidth = 2
+vim.o.softtabstop = 2
 
 -- Search
 vim.o.ignorecase = true
 vim.o.smartcase = true
-vim.opt.inccommand = 'split' -- Preview substitutions live, as you type!
 
 -- Folding
--- vim.o.foldmethod = "indent"
 vim.o.foldmethod = "expr"
 vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-vim.o.foldnestmax = 5
+vim.opt.foldtext = [[substitute(getline(v:foldstart),'\t',repeat(' ',&tabstop),'g').'...'.trim(getline(v:foldend))]]
 vim.o.foldenable = false
-vim.o.foldopen = ""
-vim.o.foldclose = ""
 
 -- Autocmds
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "ruby" },
-  command = [[nnoremap <buffer> <leader>rr :term ruby %<CR>]]
+  callback = function()
+    vim.keymap.set("n", "<leader>rr", ":sp | term ruby %<CR>", { buffer = 0 })
+  end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "go" },
   callback = function()
-    vim.api.nvim_buf_set_keymap(0, "n", "<leader>rr", ":sp | term go run %<CR>", { noremap = true, silent = true })
+    vim.keymap.set("n", "<leader>rr", ":sp | term go run %<CR>", { buffer = 0 })
   end,
 })
 
@@ -74,10 +66,10 @@ require("completion")
 require("llm")
 
 -- Plugins
-vim.pack.add({ "https://github.com/nvim-lua/plenary.nvim" }) -- Shared dependency
+vim.pack.add({ "https://github.com/nvim-lua/plenary.nvim" })
 
 vim.pack.add({ "https://github.com/catppuccin/nvim" })
-require("catppuccin").setup({})
+require("catppuccin").setup({ no_italic = true })
 vim.cmd.colorscheme("catppuccin-frappe")
 
 -- Editor
