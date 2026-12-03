@@ -1,35 +1,45 @@
-setopt correct
-# Improve history
+# Options
+setopt PROMPT_SUBST              # Expand parameters in the prompt.
+
+# History
+HISTSIZE=10000                   # Set history size.
+SAVEHIST=10000                   # Save history after logout.
+
 setopt EXTENDED_HISTORY          # Write the history file in the ':start:elapsed;command' format.
-setopt INC_APPEND_HISTORY        # Write to the history file immediately, not when the shell exits.
-setopt SHARE_HISTORY             # Share history between all sessions.
-setopt HIST_EXPIRE_DUPS_FIRST    # Expire a duplicate event first when trimming history.
-setopt HIST_IGNORE_DUPS          # Do not record an event that was just recorded again.
+setopt SHARE_HISTORY             # Share history between all sessions (also appends immediately).
 setopt HIST_IGNORE_ALL_DUPS      # Delete an old recorded event if a new event is a duplicate.
 setopt HIST_FIND_NO_DUPS         # Do not display a previously found event.
 setopt HIST_IGNORE_SPACE         # Do not record an event starting with a space.
 setopt HIST_SAVE_NO_DUPS         # Do not write a duplicate event to the history file.
 setopt HIST_VERIFY               # Do not execute immediately upon history expansion.
-setopt APPEND_HISTORY            # append to history file
-setopt HIST_NO_STORE             # Don't store history commands
+setopt HIST_NO_STORE             # Do not record the `history` command.
 
-source ~/.zsh/zsh-defer/zsh-defer.plugin.zsh
+# Environment
+export LANG=en_US.UTF-8
+export EDITOR="nvim"
 
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
-export PATH=$HOME/.local/bin:$PATH
+typeset -U path PATH             # Remove duplicate entries from PATH.
+path=(
+  "${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
+  /opt/homebrew/bin
+  "$HOME/.local/bin"
+  $path
+)
+export PATH
 
-# Add homebrew
-export PATH=/opt/homebrew/bin:$PATH
+# Aliases
+alias ls="ls --color=auto"
 
-# asdf
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+# Widgets
+function ai_helper() {
+  BUFFER=$(~/dotfiles/llm.sh "$BUFFER. Output only the raw bash command as plain text, with no Markdown, code fences, backticks or explanation.")
+  CURSOR=${#BUFFER}
+}
+zle -N ai_helper
 
-# Key binding #################################################################
-stty -ixon
-
-# vi mode
-bindkey -v
+# Key bindings
+stty -ixon                       # Free ^s and ^q from terminal flow control.
+bindkey -v                       # Vi mode.
 bindkey "^a" beginning-of-line
 bindkey "^e" end-of-line
 bindkey "^b" backward-char
@@ -38,48 +48,24 @@ bindkey "^u" kill-whole-line
 bindkey "^w" backward-kill-word
 bindkey "^n" history-search-forward
 bindkey "^p" history-search-backward
-bindkey "^ " autosuggest-accept
-bindkey '^?' backward-delete-char
 bindkey "^s" history-incremental-search-backward
-# bindkey "jk" vi-cmd-mode
+bindkey "^?" backward-delete-char
+bindkey "^ " autosuggest-accept  # Widget comes from zsh-autosuggestions.
+bindkey "^h" ai_helper
 
-export EDITOR="nvim"
+# Prompt
+autoload -Uz vcs_info add-zsh-hook
+add-zsh-hook precmd vcs_info
+zstyle ':vcs_info:git:*' formats '%b '
+PROMPT='%F{blue}%~%f %F{red}${vcs_info_msg_0_}%f
+$ '
 
-# You may need to manually set your language environment
-export LANG=en_US.UTF-8
-
-alias ls="ls --color=auto"
-alias gst="git status"
-
-# Zsh Defer
+# Plugins
+source ~/.zsh/zsh-defer/zsh-defer.plugin.zsh
 zsh-defer source ~/.zsh/zsh-fzf.zsh
 zsh-defer source ~/.zsh/zsh-export-path.zsh
 zsh-defer source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 zsh-defer source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-source ~/.zsh_local
-
-function ai_helper() {
-  local current_buffer=$BUFFER
-  BUFFER=$(~/dotfiles/llm.sh "$current_buffer. Output only the raw bash command as plain text, with no Markdown, code fences, backticks or explanation.")
-  CURSOR=${#BUFFER}
-}
-zle -N ai_helper
-bindkey '^h' ai_helper
-
-# My custom zsh prompt
-autoload -Uz vcs_info
-precmd() { vcs_info }
-zstyle ':vcs_info:git:*' formats '%b '
-setopt PROMPT_SUBST
-PROMPT='%F{blue}%~%f %F{red}${vcs_info_msg_0_}%f
-$ '
-
-# set history size
-export HISTSIZE=10000
-
-# save history after logout
-export SAVEHIST=10000
-
-# Uncomment the following line to disable auto-setting terminal title.
-DISABLE_AUTO_TITLE="true"
+# Local
+[[ -f ~/.zsh_local ]] && source ~/.zsh_local
