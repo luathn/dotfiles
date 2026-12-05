@@ -586,3 +586,41 @@ pf" 'project-find-file
 
 ; (global-set-key (kbd "C-c RET") 'gptel-send)
 ; (global-set-key (kbd "C-c C-<return>") 'gptel-menu)
+
+;; (use-package evil-anzu
+;;   :after evil
+;;   :ensure t
+;;   :init
+;;   (global-anzu-mode)
+;; )
+
+;; (use-package evil-escape
+;;   :ensure t
+;;   :config
+;;   (setq-default evil-escape-key-sequence "jk")
+;;   (setq-default evil-escape-delay 0.2)
+;;   (setq evil-escape-excluded-major-modes '(ibuffer-mode))
+;;   ;; The magit mode list only exists once evil-collection-magit is loaded
+;;   (with-eval-after-load 'evil-collection-magit
+;;     (setq evil-escape-excluded-major-modes
+;;           (append evil-collection-magit-emacs-to-evil-collection-magit-state-modes
+;;                   evil-escape-excluded-major-modes)))
+;;   (setq evil-escape-excluded-states '(visual))
+;;   :init
+;;   (evil-escape-mode)
+;; )
+
+;; (use-package better-jumper
+;;   :ensure t
+;;   :config
+;;   (with-eval-after-load 'evil-maps
+;;     (define-key evil-motion-state-map (kbd "C-o") 'better-jumper-jump-backward)
+;;     (define-key evil-motion-state-map (kbd "<C-i>") 'better-jumper-jump-forward))
+;;   :init
+;;   (better-jumper-mode +1)
+;;   (global-set-key [remap evil-jump-forward]  #'better-jumper-jump-forward)
+;;   (global-set-key [remap evil-jump-backward] #'better-jumper-jump-backward)
+;;   (global-set-key [remap xref-pop-marker-stack] #'better-jumper-jump-backward)
+;;   (global-set-key [remap xref-go-back] #'better-jumper-jump-backward)
+;;   (global-set-key [remap xref-go-forward] #'better-jumper-jump-forward)
+;; )
