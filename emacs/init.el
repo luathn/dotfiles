@@ -100,6 +100,40 @@
 
 ;;; Minibuffer completion
 
+(defun my/embark-open-in-split (window-fn)
+  "Open the current minibuffer candidate in the window returned by WINDOW-FN."
+  (require 'embark)
+  (let* ((target (or (car (embark--targets)) (user-error "No target found")))
+         (open (pcase (plist-get target :type)
+                 ('file #'find-file)
+                 ('buffer #'switch-to-buffer)
+                 ('bookmark #'bookmark-jump)
+                 (type (user-error "Cannot open %s in a split" type)))))
+    (embark--act (lambda ()
+                   (interactive)
+                   (select-window (funcall window-fn))
+                   (call-interactively open))
+                 target t)))
+
+(defun my/embark-open-in-vsplit ()
+  "Open the current minibuffer candidate in a vertical split."
+  (interactive)
+  (my/embark-open-in-split #'split-window-right))
+
+(defun my/embark-open-in-split-below ()
+  "Open the current minibuffer candidate in a horizontal split."
+  (interactive)
+  (my/embark-open-in-split #'split-window-below))
+
+(defun my/embark-open-in-other-window ()
+  "Open the current minibuffer candidate in the other window.
+Split to the right when there is only one window."
+  (interactive)
+  (my/embark-open-in-split
+   (lambda ()
+     (let ((win (next-window)))
+       (if (eq win (selected-window)) (split-window-right) win)))))
+
 (use-package vertico
   :ensure t
   :bind
@@ -118,11 +152,11 @@
    '((consult-grep buffer)
      ))
   :hook
-  (minibuffer-setup-hook . vertico-repeat-save)
+  (minibuffer-setup . vertico-repeat-save)
   :init
   (vertico-mode)
+  (vertico-multiform-mode)
   (global-set-key "\M-R" #'vertico-repeat)
-  (vertico-multiform-mode 1)
 )
 
 (use-package orderless
@@ -146,60 +180,16 @@
     (kbd "<leader>sg") 'consult-ripgrep
     (kbd "<leader>so") 'consult-outline)
   :custom
-  (consult-preview-key "C-<return>")
-  (consult-narrow-key "<") ;; "C-+"
-)
+  (consult-preview-key "C-<return>"))
 
 (use-package embark
   :ensure t
   :bind
-  (("C-." . embark-act)         ;; pick some comfortable binding
-   ("C-;" . embark-dwim)        ;; good alternative: M-.
-   ("C-h B" . embark-bindings)) ;; alternative for `describe-bindings'
-  :init
-  ;; Optionally replace the key help with a completing-read interface
-  (setq prefix-help-command #'embark-prefix-help-command)
-  (defun my/embark-open-in-split (window-fn)
-    "Open the current minibuffer candidate in the window returned by WINDOW-FN."
-    (require 'embark)
-    (let* ((target (or (car (embark--targets)) (user-error "No target found")))
-           (open (pcase (plist-get target :type)
-                   ('file #'find-file)
-                   ('buffer #'switch-to-buffer)
-                   ('bookmark #'bookmark-jump)
-                   (type (user-error "Cannot open %s in a split" type)))))
-      (embark--act (lambda ()
-                     (interactive)
-                     (select-window (funcall window-fn))
-                     (call-interactively open))
-                   target t)))
-  (defun my/embark-open-in-vsplit ()
-    "Open the current minibuffer candidate in a vertical split."
-    (interactive)
-    (my/embark-open-in-split #'split-window-right))
-  (defun my/embark-open-in-split-below ()
-    "Open the current minibuffer candidate in a horizontal split."
-    (interactive)
-    (my/embark-open-in-split #'split-window-below))
-  (defun my/embark-open-in-other-window ()
-    "Open the current minibuffer candidate in the other window.
-Split to the right when there is only one window."
-    (interactive)
-    (my/embark-open-in-split
-     (lambda ()
-       (let ((win (next-window)))
-         (if (eq win (selected-window)) (split-window-right) win)))))
-  :config
-  ;; ;; Hide the mode line of the Embark live/completions buffers
-  (add-to-list 'display-buffer-alist
-               '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
-                 nil
-                 (window-parameters (mode-line-format . none))))
-)
+  (("C-." . embark-act)
+   ("C-;" . embark-dwim)))
 
-;; Consult users will also want the embark-consult package.
 (use-package embark-consult
-  :ensure t ; only need to install it, embark loads it after consult if found
+  :ensure t
 )
 
 ;;; In-buffer completion
