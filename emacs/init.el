@@ -253,15 +253,13 @@ Split to the right when there is only one window."
   :ensure t
   :custom
   (eglot-ignored-server-capabilities '(:documentHighlightProvider))
-  (eglot-sync-connect 0)
-  :hook ((go-ts-mode . eglot-ensure))
+  (eglot-events-buffer-config '(:size 0 :format short))
+  (eldoc-echo-area-use-multiline-p 5)
+  (eldoc-display-functions '(eldoc-display-in-echo-area))
+  :hook ((go-ts-mode . eglot-ensure)
+         (eglot-managed-mode . (lambda () (eldoc-mode -1))))
   :config
-  (fset #'jsonrpc--log-event #'ignore)
-  (setq eglot-events-buffer-size 0)
-  ;; Use these settings if eldoc feels annoying
-  ;; (remove-hook 'eldoc-display-functions 'eldoc-display-in-echo-area) ; Hide eldoc in minibuffer
-  ;; (eglot-managed-mode . (lambda () (eldoc-mode -1)))
-  ;; (evil-define-key 'normal eglot-mode-map (kbd "K") #'eldoc)
+  (evil-define-key 'normal eglot-mode-map (kbd "K")  #'eldoc)
 )
 
 (use-package flymake
