@@ -8,6 +8,8 @@
 (use-package emacs
   :ensure nil
   :custom
+  (scroll-conservatively 101)
+  (scroll-margin 5)
   (ring-bell-function #'ignore)
   (custom-file (expand-file-name "custom.el" user-emacs-directory))
   ;; Keep backup (file~) and auto-save (#file#) files out of project folders
