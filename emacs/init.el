@@ -164,12 +164,7 @@ Split to the right when there is only one window."
 (use-package orderless
   :ensure t
   :custom
-  (completion-styles '(orderless basic))
-  (orderless-matching-styles '(orderless-regexp))
-  ;; Eglot sets its own style for these categories; use orderless instead
-  (completion-category-overrides '((eglot (styles orderless))
-                                   (eglot-capf (styles orderless))))
-)
+  (completion-styles '(orderless basic)))
 
 (use-package consult
   :ensure t
