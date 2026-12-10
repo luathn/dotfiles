@@ -187,7 +187,7 @@ Split to the right when there is only one window."
 
 (use-package embark-consult
   :ensure t
-)
+  :defer t)
 
 ;;; In-buffer completion
 
@@ -250,6 +250,8 @@ Split to the right when there is only one window."
 )
 
 (use-package flymake
+  :ensure nil
+  :defer t
   :config
   (evil-define-key 'normal flymake-mode-map
     (kbd "]d") 'flymake-goto-next-error
@@ -278,6 +280,7 @@ Split to the right when there is only one window."
 ;; Magit
 (use-package magit
   :ensure t
+  :defer t
   :init
   (evil-define-key '(normal visual motion) 'global
     (kbd "<leader>gg") 'magit-status)
@@ -287,12 +290,13 @@ Split to the right when there is only one window."
 
 (use-package deadgrep
   :ensure t
-)
+  :defer t)
 
 ;;; Terminal and AI
 
 (use-package ghostel
-  :ensure t)
+  :ensure t
+  :defer t)
 
 (use-package evil-ghostel
   :ensure t
@@ -312,11 +316,13 @@ Split to the right when there is only one window."
 
 (use-package doc-view
   :ensure nil
+  :defer t
   :custom
   (doc-view-resolution 200))
 
 (use-package emms
   :ensure t
+  :defer t
   :init
   (evil-define-key '(normal visual) 'global
     (kbd "<leader>mm") 'emms
@@ -337,6 +343,7 @@ Split to the right when there is only one window."
 
 (use-package newsticker
   :ensure nil
+  :defer t
   :custom
   (newsticker-url-list
    '(("Reddit Emacs" "https://www.reddit.com/r/emacs.rss" nil nil nil))))
