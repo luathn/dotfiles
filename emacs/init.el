@@ -2,6 +2,14 @@
 
 ;; GC, frame size, bars, and package archives are set in early-init.el
 
+;;; UI
+
+(use-package ef-themes
+  :ensure t
+  :config
+  (modus-themes-load-theme 'ef-dream))
+  ;; (modus-themes-load-theme 'ef-trio-light))
+
 ;;; Core
 
 ;; Built-in settings
@@ -37,17 +45,6 @@
 (when (memq window-system '(mac ns))
   (setq ns-pop-up-frames nil
         native-comp-async-report-warnings-errors nil))
-
-;; Theme (modus-themes is built into Emacs)
-(use-package modus-themes
-  :ensure nil
-  :init
-  (require-theme 'modus-themes)
-  :custom
-  (modus-themes-mixed-fonts t)
-  (modus-themes-italic-constructs t)
-  :config
-  (load-theme 'modus-operandi :no-confirm))
 
 ;;; Evil
 
