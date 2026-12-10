@@ -12,4 +12,5 @@ require("nvimtico").setup({
 
 vim.keymap.set("n", "<leader><space>", "<cmd>Tico files<cr>")
 vim.keymap.set("n", "<leader>,", "<cmd>Tico buffers<cr>")
-vim.keymap.set("n", "<leader>/", "<cmd>Tico grep<cr>")
+vim.keymap.set("n", "<leader>sg", "<cmd>Tico grep<cr>")
+vim.keymap.set("n", "<leader>/", "<cmd>Tico lines<cr>")

@@ -1,3 +1,5 @@
+vim.pack.add({ "https://github.com/folke/snacks.nvim" })
+
 local bg = require("utils").bg
 local fg = require("utils").fg
 local colors = require("catppuccin.palettes").get_palette "frappe"
@@ -313,3 +315,9 @@ local function zsh_history_picker()
 end
 
 vim.keymap.set('n', '<Leader><CR>', zsh_history_picker, { desc = "Zsh History" })
+
+-- Keymaps (same keys as nvimtico)
+vim.keymap.set("n", "<leader><space>", function() Snacks.picker.files() end, { desc = "Find files" })
+vim.keymap.set("n", "<leader>,", function() Snacks.picker.buffers() end, { desc = "Find buffers" })
+vim.keymap.set("n", "<leader>sg", function() Snacks.picker.grep() end, { desc = "Grep" })
+vim.keymap.set("n", "<leader>/", function() Snacks.picker.lines() end, { desc = "Buffer Lines" })
