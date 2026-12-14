@@ -238,8 +238,6 @@ Split to the right when there is only one window."
   :custom
   (eglot-ignored-server-capabilities '(:documentHighlightProvider))
   (eglot-events-buffer-config '(:size 0 :format short))
-  (eldoc-echo-area-use-multiline-p 5)
-  (eldoc-display-functions '(eldoc-display-in-echo-area))
   :hook ((go-ts-mode . eglot-ensure)
          (eglot-managed-mode . (lambda () (eldoc-mode -1))))
   :config
