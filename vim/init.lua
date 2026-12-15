@@ -10,6 +10,7 @@ vim.o.splitright = true
 -- UI
 vim.o.number = true
 vim.o.relativenumber = true
+vim.o.cursorline = true
 vim.opt.scrolloff = 5
 vim.opt.breakindent = true
 vim.o.fillchars = "eob: "
