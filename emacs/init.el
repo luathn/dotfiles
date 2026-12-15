@@ -27,6 +27,7 @@
   (savehist-mode 1)
   (recentf-mode 1)
   (global-display-line-numbers-mode 1)
+  (global-hl-line-mode t)
   (blink-cursor-mode 0)
   (set-face-attribute 'default nil :family "JetBrainsMono NFM" :height 130 :weight 'light)
   ;; Code blocks use fixed-pitch (Menlo by default); match the default font
