@@ -16,7 +16,7 @@
 (use-package emacs
   :ensure nil
   :custom
-  (scroll-conservatively 101)
+  (scroll-conservatively 1)
   (scroll-margin 5)
   (ring-bell-function #'ignore)
   (custom-file (expand-file-name "custom.el" user-emacs-directory))
@@ -29,6 +29,7 @@
   (global-display-line-numbers-mode 1)
   (global-hl-line-mode t)
   (blink-cursor-mode 0)
+  (global-eldoc-mode -1)
   (set-face-attribute 'default nil :family "JetBrainsMono NFM" :height 130 :weight 'light)
   ;; Code blocks use fixed-pitch (Menlo by default); match the default font
   (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono NFM" :height 1.0)
