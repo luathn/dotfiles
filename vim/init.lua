@@ -81,7 +81,6 @@ require("pack.lsp")
 
 -- Git
 vim.cmd("packadd nvim.difftool")
-require("pack.diffview")
 require("pack.neogit")
 require("pack.mini_git")
 
