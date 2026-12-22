@@ -1,12 +1,15 @@
+# Theme
 theme = catppuccin-frappe.conf
-# Cursor style
-# cursor-style = block
-# cursor-style-blink = false
-# shell-integration-features = no-cursor
 
-# Force Ghostty to always snap and resize in whole line
+# Font
+font-thicken = true
+
+# Window
+# Always show the tab bar
+macos-titlebar-style = tabs
+# Resize the window in whole cells
 window-step-resize = true
-
-# Set padding
-# window-padding-x = 00
-# window-padding-y = 00
+window-padding-x = 0
+window-padding-y = 0
+# Split the extra space between all four sides
+window-padding-balance = true
