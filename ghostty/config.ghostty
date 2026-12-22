@@ -13,3 +13,7 @@ window-padding-x = 0
 window-padding-y = 0
 # Split the extra space between all four sides
 window-padding-balance = true
+
+# Keybinds
+# Ctrl+/ as CSI-u, not ^_
+keybind = ctrl+slash=text:\x1b[47;5u
