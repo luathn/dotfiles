@@ -5,14 +5,10 @@ theme = catppuccin-frappe.conf
 font-thicken = true
 
 # Window
-# Always show the tab bar
-macos-titlebar-style = tabs
-# Resize the window in whole cells
 window-step-resize = true
+window-padding-balance = true
 window-padding-x = 0
 window-padding-y = 0
-# Split the extra space between all four sides
-window-padding-balance = true
 
 # Keybinds
 # Ctrl+/ as CSI-u, not ^_
