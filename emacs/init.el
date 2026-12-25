@@ -55,6 +55,7 @@
   :custom
   (evil-want-keybinding nil)
   (evil-want-C-u-scroll t)
+  (isearch-lazy-count t)
   :config
   (evil-set-undo-system 'undo-redo)
   (evil-set-leader '(normal visual motion) (kbd "SPC"))
@@ -71,6 +72,15 @@
     (kbd "]b") 'evil-next-buffer
   )
   (evil-mode 1)
+  ;; Show isearch-lazy-count after n/N/*/#.
+  (defun my/evil-search-count (orig string &optional all)
+    (let ((pos (if isearch-forward (match-end 0) (match-beginning 0))))
+      (funcall orig string all)
+      (when isearch-lazy-count-total
+        (setq isearch-lazy-count-current (gethash pos isearch-lazy-count-hash 0))
+        (evil-echo "%s%s%s" (isearch-lazy-count-format) string
+                   (isearch-lazy-count-format t)))))
+  (advice-add 'evil-flash-search-pattern :around #'my/evil-search-count)
 )
 
 (use-package evil-nerd-commenter
